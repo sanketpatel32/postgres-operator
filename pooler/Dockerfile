@@ -33,8 +33,8 @@ FROM ${BASE_IMAGE}
 RUN apk -U upgrade --no-cache \
     && apk --no-cache add bash c-ares ca-certificates gettext libevent openssl postgresql-client
 
-RUN addgroup -g 101 -S pgbouncer && \
-    adduser -u 100 -S pgbouncer -G pgbouncer && \
+RUN addgroup -S pgbouncer && \
+    adduser -S pgbouncer -G pgbouncer && \
     mkdir -p /etc/pgbouncer /var/log/pgbouncer /var/run/pgbouncer /etc/ssl/certs
 
 COPY --from=build_stage /pgbouncer/bin/pgbouncer /bin/pgbouncer
